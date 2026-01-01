@@ -1,57 +1,40 @@
 'use client';
 
-import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
-import { Mail, Phone, MapPin, Twitter, Linkedin, Github } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Mail, Phone, MapPin } from 'lucide-react';
 import { useSmartNavigation } from '@/hooks/useSmartNavigation';
 
 const DEFAULT_FOOTER = {
-  companyName: 'InvoiceFlow',
-  tagline: 'Effortless invoicing that gets you paid faster and keeps you organized.',
-  copyright: '© 2024 InvoiceFlow. All rights reserved.',
+  brandName: 'InvoiceFlow',
+  brandDescription: 'Streamline your invoicing process with our modern, intuitive platform.',
+  copyrightText: '© 2024 InvoiceFlow. All rights reserved.',
 
-  // Product Links
-  productTitle: 'Product',
-  productLinks: [
-    { label: 'Features', href: '/features' },
-    { label: 'Pricing', href: '/pricing' },
-    { label: 'Templates', href: '/templates' },
-  ],
-
-  // Company Links
-  companyTitle: 'Company',
-  companyLinks: [
-    { label: 'About', href: '/about' },
-    { label: 'Blog', href: '/blog' },
-    { label: 'Careers', href: '/careers' },
-  ],
-
-  // Support Links
-  supportTitle: 'Support',
-  supportLinks: [
-    { label: 'Help Center', href: '/help' },
-    { label: 'Contact', href: '/contact' },
-    { label: 'API Docs', href: '/docs' },
-  ],
-
-  // Legal Links
-  legalTitle: 'Legal',
-  legalLinks: [
-    { label: 'Privacy Policy', href: '/privacy' },
-    { label: 'Terms of Service', href: '/terms' },
-  ],
-
-  // Contact Info
-  contactTitle: 'Contact',
-  email: 'hello@invoiceflow.com',
+  // Contact Information
+  email: 'support@invoiceflow.com',
   phone: '+1 (555) 123-4567',
   address: '123 Business Ave, Suite 100, San Francisco, CA 94105',
 
-  // Social Media
-  socialTitle: 'Follow Us',
-  twitterHref: 'https://twitter.com/invoiceflow',
-  linkedinHref: 'https://linkedin.com/company/invoiceflow',
-  githubHref: 'https://github.com/invoiceflow',
+  // Legal Links
+  privacyPolicyText: 'Privacy Policy',
+  privacyPolicyHref: '/privacy',
+  termsText: 'Terms of Service',
+  termsHref: '/terms',
+  supportText: 'Support',
+  supportHref: '/support',
+
+  // Social Links
+  socialLinks: [
+    { name: 'Twitter', href: '/twitter', text: 'Twitter' },
+    { name: 'LinkedIn', href: '/linkedin', text: 'LinkedIn' },
+    { name: 'GitHub', href: '/github', text: 'GitHub' },
+  ],
+
+  // Newsletter
+  newsletterTitle: 'Stay Updated',
+  newsletterDescription: 'Get the latest updates and features delivered to your inbox.',
+  newsletterButtonText: 'Subscribe',
+  newsletterHref: '/newsletter',
 } as const;
 
 type FooterProps = Partial<typeof DEFAULT_FOOTER>;
@@ -64,184 +47,116 @@ export default function Footer(props: FooterProps) {
     navigate(href);
   };
 
-  const handleSocialClick = (url: string) => {
-    if (typeof window !== 'undefined') {
-      window.open(url, '_blank', 'noopener,noreferrer');
-    }
-  };
-
   return (
-    <footer id="footer" className="bg-background text-foreground border-t border-border">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+    <footer id="footer" className="bg-muted/30 text-foreground border-t border-border">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
         {/* Main Footer Content */}
-        <div className="grid gap-8 lg:gap-12 grid-cols-1 md:grid-cols-2 lg:grid-cols-6">
-          {/* Company Info */}
+        <div className="grid gap-8 lg:grid-cols-4 md:grid-cols-2">
+          {/* Brand Section */}
           <div className="lg:col-span-2">
-            <h3 className="text-xl font-bold mb-4">
-              <span data-editable="companyName">{config.companyName}</span>
-            </h3>
-            <p className="text-muted-foreground mb-6 max-w-sm">
-              <span data-editable="tagline">{config.tagline}</span>
+            <div className="mb-4">
+              <h3 className="text-2xl font-bold text-primary">
+                <span data-editable="brandName">{config.brandName}</span>
+              </h3>
+            </div>
+            <p className="text-muted-foreground mb-6 max-w-md">
+              <span data-editable="brandDescription">{config.brandDescription}</span>
             </p>
 
             {/* Contact Info */}
             <div className="space-y-3">
-              <h4 className="font-semibold text-sm">
-                <span data-editable="contactTitle">{config.contactTitle}</span>
-              </h4>
-              <div className="space-y-2 text-sm text-muted-foreground">
-                <div className="flex items-center gap-2">
-                  <Mail className="h-4 w-4" />
-                  <span data-editable="email">{config.email}</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Phone className="h-4 w-4" />
-                  <span data-editable="phone">{config.phone}</span>
-                </div>
-                <div className="flex items-start gap-2">
-                  <MapPin className="h-4 w-4 mt-0.5 flex-shrink-0" />
-                  <span data-editable="address">{config.address}</span>
-                </div>
+              <div className="flex items-center gap-3 text-sm text-muted-foreground">
+                <Mail className="h-4 w-4 text-primary" />
+                <span data-editable="email">{config.email}</span>
+              </div>
+              <div className="flex items-center gap-3 text-sm text-muted-foreground">
+                <Phone className="h-4 w-4 text-primary" />
+                <span data-editable="phone">{config.phone}</span>
+              </div>
+              <div className="flex items-start gap-3 text-sm text-muted-foreground">
+                <MapPin className="h-4 w-4 text-primary mt-0.5" />
+                <span data-editable="address">{config.address}</span>
               </div>
             </div>
           </div>
 
-          {/* Product Links */}
+          {/* Quick Links */}
           <div>
-            <h4 className="font-semibold mb-4">
-              <span data-editable="productTitle">{config.productTitle}</span>
-            </h4>
-            <ul className="space-y-3">
-              {config.productLinks.map((link, idx) => (
-                <li key={idx}>
-                  <Button
-                    variant="ghost"
-                    className="h-auto p-0 text-muted-foreground hover:text-foreground justify-start"
-                    onClick={() => handleLinkClick(link.href)}
-                    data-editable-href={`productLinks[${idx}].href`}
-                    data-href={link.href}
-                  >
-                    <span data-editable={`productLinks[${idx}].label`}>{link.label}</span>
-                  </Button>
-                </li>
-              ))}
-            </ul>
+            <h4 className="font-semibold mb-4 text-foreground">Legal</h4>
+            <nav className="space-y-3">
+              <Button
+                variant="ghost"
+                className="h-auto p-0 text-muted-foreground hover:text-foreground justify-start"
+                onClick={() => handleLinkClick(config.privacyPolicyHref)}
+                data-editable-href="privacyPolicyHref"
+                data-href={config.privacyPolicyHref}
+              >
+                <span data-editable="privacyPolicyText">{config.privacyPolicyText}</span>
+              </Button>
+              <Button
+                variant="ghost"
+                className="h-auto p-0 text-muted-foreground hover:text-foreground justify-start"
+                onClick={() => handleLinkClick(config.termsHref)}
+                data-editable-href="termsHref"
+                data-href={config.termsHref}
+              >
+                <span data-editable="termsText">{config.termsText}</span>
+              </Button>
+              <Button
+                variant="ghost"
+                className="h-auto p-0 text-muted-foreground hover:text-foreground justify-start"
+                onClick={() => handleLinkClick(config.supportHref)}
+                data-editable-href="supportHref"
+                data-href={config.supportHref}
+              >
+                <span data-editable="supportText">{config.supportText}</span>
+              </Button>
+            </nav>
           </div>
 
-          {/* Company Links */}
+          {/* Newsletter */}
           <div>
-            <h4 className="font-semibold mb-4">
-              <span data-editable="companyTitle">{config.companyTitle}</span>
+            <h4 className="font-semibold mb-4 text-foreground">
+              <span data-editable="newsletterTitle">{config.newsletterTitle}</span>
             </h4>
-            <ul className="space-y-3">
-              {config.companyLinks.map((link, idx) => (
-                <li key={idx}>
-                  <Button
-                    variant="ghost"
-                    className="h-auto p-0 text-muted-foreground hover:text-foreground justify-start"
-                    onClick={() => handleLinkClick(link.href)}
-                    data-editable-href={`companyLinks[${idx}].href`}
-                    data-href={link.href}
-                  >
-                    <span data-editable={`companyLinks[${idx}].label`}>{link.label}</span>
-                  </Button>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Support Links */}
-          <div>
-            <h4 className="font-semibold mb-4">
-              <span data-editable="supportTitle">{config.supportTitle}</span>
-            </h4>
-            <ul className="space-y-3">
-              {config.supportLinks.map((link, idx) => (
-                <li key={idx}>
-                  <Button
-                    variant="ghost"
-                    className="h-auto p-0 text-muted-foreground hover:text-foreground justify-start"
-                    onClick={() => handleLinkClick(link.href)}
-                    data-editable-href={`supportLinks[${idx}].href`}
-                    data-href={link.href}
-                  >
-                    <span data-editable={`supportLinks[${idx}].label`}>{link.label}</span>
-                  </Button>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Legal & Social */}
-          <div>
-            <h4 className="font-semibold mb-4">
-              <span data-editable="legalTitle">{config.legalTitle}</span>
-            </h4>
-            <ul className="space-y-3 mb-6">
-              {config.legalLinks.map((link, idx) => (
-                <li key={idx}>
-                  <Button
-                    variant="ghost"
-                    className="h-auto p-0 text-muted-foreground hover:text-foreground justify-start"
-                    onClick={() => handleLinkClick(link.href)}
-                    data-editable-href={`legalLinks[${idx}].href`}
-                    data-href={link.href}
-                  >
-                    <span data-editable={`legalLinks[${idx}].label`}>{link.label}</span>
-                  </Button>
-                </li>
-              ))}
-            </ul>
-
-            {/* Social Media */}
-            <div>
-              <h4 className="font-semibold mb-4">
-                <span data-editable="socialTitle">{config.socialTitle}</span>
-              </h4>
-              <div className="flex gap-3">
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="h-9 w-9 p-0"
-                  onClick={() => handleSocialClick(config.twitterHref)}
-                  data-editable-href="twitterHref"
-                  data-href={config.twitterHref}
-                >
-                  <Twitter className="h-4 w-4" />
-                  <span className="sr-only">Twitter</span>
-                </Button>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="h-9 w-9 p-0"
-                  onClick={() => handleSocialClick(config.linkedinHref)}
-                  data-editable-href="linkedinHref"
-                  data-href={config.linkedinHref}
-                >
-                  <Linkedin className="h-4 w-4" />
-                  <span className="sr-only">LinkedIn</span>
-                </Button>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="h-9 w-9 p-0"
-                  onClick={() => handleSocialClick(config.githubHref)}
-                  data-editable-href="githubHref"
-                  data-href={config.githubHref}
-                >
-                  <Github className="h-4 w-4" />
-                  <span className="sr-only">GitHub</span>
-                </Button>
-              </div>
-            </div>
+            <p className="text-sm text-muted-foreground mb-4">
+              <span data-editable="newsletterDescription">{config.newsletterDescription}</span>
+            </p>
+            <Button
+              onClick={() => handleLinkClick(config.newsletterHref)}
+              className="w-full bg-primary text-primary-foreground hover:bg-primary/90"
+              data-editable-href="newsletterHref"
+              data-href={config.newsletterHref}
+            >
+              <span data-editable="newsletterButtonText">{config.newsletterButtonText}</span>
+            </Button>
           </div>
         </div>
 
         <Separator className="my-8" />
 
-        {/* Copyright */}
-        <div className="text-center text-sm text-muted-foreground">
-          <span data-editable="copyright">{config.copyright}</span>
+        {/* Bottom Section */}
+        <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
+          <p className="text-sm text-muted-foreground">
+            <span data-editable="copyrightText">{config.copyrightText}</span>
+          </p>
+
+          {/* Social Links */}
+          <div className="flex gap-4">
+            {config.socialLinks.map((social, idx) => (
+              <Button
+                key={social.name}
+                variant="ghost"
+                size="sm"
+                className="text-muted-foreground hover:text-foreground"
+                onClick={() => handleLinkClick(social.href)}
+                data-editable-href={`socialLinks[${idx}].href`}
+                data-href={social.href}
+              >
+                <span data-editable={`socialLinks[${idx}].text`}>{social.text}</span>
+              </Button>
+            ))}
+          </div>
         </div>
       </div>
     </footer>

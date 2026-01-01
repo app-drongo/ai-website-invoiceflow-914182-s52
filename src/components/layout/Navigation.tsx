@@ -8,12 +8,12 @@ import { useSmartNavigation } from '@/hooks/useSmartNavigation';
 
 const DEFAULT_NAVIGATION = {
   brandName: 'InvoiceFlow',
-  homeLabel: 'Home',
-  homeHref: '#hero',
-  ctaText: 'Get Started',
-  ctaHref: '/signup',
-  mobileMenuLabel: 'Open menu',
-  closeMenuLabel: 'Close menu',
+  brandHref: '/',
+  navLinks: [
+    { label: 'Home', href: '#hero' },
+    { label: 'Pricing', href: '#pricing' },
+    { label: 'Contact', href: '#contact' },
+  ],
 } as const;
 
 type NavigationProps = Partial<typeof DEFAULT_NAVIGATION>;
@@ -21,126 +21,110 @@ type NavigationProps = Partial<typeof DEFAULT_NAVIGATION>;
 export default function Navigation(props: NavigationProps) {
   const config = { ...DEFAULT_NAVIGATION, ...props };
   const navigate = useSmartNavigation();
-  const [isOpen, setIsOpen] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-  const handleNavigation = (href: string) => {
-    navigate(href);
-    setIsOpen(false);
+  const handleNavClick = (href: string) => {
+    if (href.startsWith('#')) {
+      // Smooth scroll to section
+      const element = document.querySelector(href);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+      }
+    } else {
+      navigate(href);
+    }
+    setIsMobileMenuOpen(false);
   };
 
   const handleBrandClick = () => {
-    navigate(config.homeHref);
-  };
-
-  const handleCtaClick = () => {
-    navigate(config.ctaHref);
+    navigate(config.brandHref);
   };
 
   return (
-    <section id="navigation" className="bg-background text-foreground border-b border-border">
-      <nav className="container mx-auto px-4 sm:px-6 lg:px-8">
+    <section
+      id="navigation"
+      className="bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b border-border sticky top-0 z-50"
+    >
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
-          {/* Brand */}
+          {/* Brand/Logo */}
           <div className="flex-shrink-0">
-            <button
+            <Button
+              variant="ghost"
+              className="text-xl font-bold text-primary hover:text-primary/80 p-0 h-auto"
               onClick={handleBrandClick}
-              className="text-xl font-bold text-primary hover:text-primary/90 transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
-              data-editable-href="homeHref"
-              data-href={config.homeHref}
+              data-editable-href="brandHref"
+              data-href={config.brandHref}
             >
               <span data-editable="brandName">{config.brandName}</span>
-            </button>
-          </div>
-
-          {/* Desktop Navigation */}
-          <div className="hidden md:block">
-            <div className="ml-10 flex items-baseline space-x-4">
-              <button
-                onClick={() => handleNavigation(config.homeHref)}
-                className="text-foreground hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
-                data-editable-href="homeHref"
-                data-href={config.homeHref}
-              >
-                <span data-editable="homeLabel">{config.homeLabel}</span>
-              </button>
-            </div>
-          </div>
-
-          {/* Desktop CTA */}
-          <div className="hidden md:block">
-            <Button
-              onClick={handleCtaClick}
-              className="bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"
-              data-editable-href="ctaHref"
-              data-href={config.ctaHref}
-            >
-              <span data-editable="ctaText">{config.ctaText}</span>
             </Button>
           </div>
 
-          {/* Mobile menu button */}
+          {/* Desktop Navigation */}
+          <nav className="hidden md:flex items-center space-x-8">
+            {config.navLinks.map((link, idx) => (
+              <Button
+                key={idx}
+                variant="ghost"
+                className="text-foreground hover:text-primary transition-colors"
+                onClick={() => handleNavClick(link.href)}
+                data-editable-href={`navLinks[${idx}].href`}
+                data-href={link.href}
+              >
+                <span data-editable={`navLinks[${idx}].label`}>{link.label}</span>
+              </Button>
+            ))}
+          </nav>
+
+          {/* Mobile Menu Button */}
           <div className="md:hidden">
-            <Sheet open={isOpen} onOpenChange={setIsOpen}>
+            <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
               <SheetTrigger asChild>
                 <Button
-                  variant="outline"
-                  size="sm"
-                  className="bg-background text-foreground border-border hover:bg-accent hover:text-accent-foreground"
-                  aria-label={config.mobileMenuLabel}
+                  variant="ghost"
+                  size="icon"
+                  className="text-foreground hover:text-primary"
+                  aria-label="Open mobile menu"
                 >
-                  <Menu className="h-5 w-5" />
+                  <Menu className="h-6 w-6" />
                 </Button>
               </SheetTrigger>
-              <SheetContent
-                side="right"
-                className="bg-card text-card-foreground border-border w-[280px] sm:w-[350px]"
-              >
-                <div className="flex flex-col h-full">
-                  {/* Mobile Header */}
-                  <div className="flex items-center justify-between pb-6 border-b border-border">
-                    <span className="text-lg font-bold text-primary" data-editable="brandName">
-                      {config.brandName}
-                    </span>
+              <SheetContent side="right" className="w-[300px] sm:w-[400px] bg-background">
+                <div className="flex flex-col space-y-4 mt-8">
+                  {/* Mobile Brand */}
+                  <div className="pb-4 border-b border-border">
                     <Button
                       variant="ghost"
-                      size="sm"
-                      onClick={() => setIsOpen(false)}
-                      className="text-muted-foreground hover:text-foreground"
-                      aria-label={config.closeMenuLabel}
+                      className="text-xl font-bold text-primary hover:text-primary/80 p-0 h-auto"
+                      onClick={handleBrandClick}
+                      data-editable-href="brandHref"
+                      data-href={config.brandHref}
                     >
-                      <X className="h-5 w-5" />
+                      <span data-editable="brandName">{config.brandName}</span>
                     </Button>
                   </div>
 
                   {/* Mobile Navigation Links */}
-                  <div className="flex flex-col space-y-4 py-6 flex-1">
-                    <button
-                      onClick={() => handleNavigation(config.homeHref)}
-                      className="text-left text-foreground hover:text-primary px-3 py-2 rounded-md text-base font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
-                      data-editable-href="homeHref"
-                      data-href={config.homeHref}
-                    >
-                      <span data-editable="homeLabel">{config.homeLabel}</span>
-                    </button>
-                  </div>
-
-                  {/* Mobile CTA */}
-                  <div className="pt-6 border-t border-border">
-                    <Button
-                      onClick={handleCtaClick}
-                      className="w-full bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"
-                      data-editable-href="ctaHref"
-                      data-href={config.ctaHref}
-                    >
-                      <span data-editable="ctaText">{config.ctaText}</span>
-                    </Button>
-                  </div>
+                  <nav className="flex flex-col space-y-2">
+                    {config.navLinks.map((link, idx) => (
+                      <Button
+                        key={idx}
+                        variant="ghost"
+                        className="justify-start text-foreground hover:text-primary hover:bg-accent/50 transition-colors"
+                        onClick={() => handleNavClick(link.href)}
+                        data-editable-href={`navLinks[${idx}].href`}
+                        data-href={link.href}
+                      >
+                        <span data-editable={`navLinks[${idx}].label`}>{link.label}</span>
+                      </Button>
+                    ))}
+                  </nav>
                 </div>
               </SheetContent>
             </Sheet>
           </div>
         </div>
-      </nav>
+      </div>
     </section>
   );
 }
